@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lilliana Lear — Portfolio</title>
+  <style>
+    /* COLOURS */
+    :root {
+      --bg: #0f1117;
+      --bg2: #161b22;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --text: #c9d1d9;
+      --text-dim: #6e7681;
+      --text-bright: #f0f6fc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(15,17,23,0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+    .nav-name {
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text-bright);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+    }
+    nav ul a {
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+    /* sections */
+    .section {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section + .section {
+      border-top: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--text-bright);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 28px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    p { margin-bottom: 14px; color: var(--text); }
+
+    /* skills */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tag {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    /* project cards */
+    .project {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .project h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 8px;
+    }
+    .project p { margin-bottom: 12px; font-size: 14px; }
+    .project .links { display: flex; gap: 16px; font-size: 14px; }
+
+    /* job cards */
+    .exp-item { margin-bottom: 32px; }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .exp-role {
+      font-weight: 600;
+      color: var(--text-bright);
+      font-size: 16px;
+    }
+    .exp-date {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    .exp-company {
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .exp-desc { font-size: 14px; }
+
+    /* links */
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .contact-links a { font-size: 15px; }
+
+    /* footer box */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+    }
+    /* Skills grid */
+    .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    }
+
+    .skills-column h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- header/navbar -->
+<nav>
+  <span class="nav-name">Your Name</span>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+
+<!-- personal description -->
+<div id="about" class="section">
+  <h1>Lilliana Lear</h1>
+  <p class="subtitle">Information Science @ CU Boulder · Bachelor's-Accelerated Masters' Program</p>
+  <p>
+    Hello! I'm Lilliana Lear, a Junior at CU Boulder in the Bachelor's-Accelerated Masters' Program! 
+    I am currently being mentored by Lecia Barker, and look forward to starting on my masters' project soon. 
+    Alongside information science, I'm also enrolled in CU's User Experience certificate, as human centered design is what brought me to this degree program!
+
+  </p>
+  <p>
+    When I came to CU, my original focus was on majoring in Computer Science, but once I descovered my love for design, that all changed. 
+    I’m particularly interested in designing intuitive, accessible experiences grounded in user research and iterative testing.
+    Before CU, I explored graphic design as a hobby, creating inforgraphics about the video game Destiny 2, focusing on simplifying the in-game activity for players. 
+    Between high school and college, I spent my gap year focusing on my coding skills, taking video game design classes, and teaching kids to code. 
+  </p>
+  <p>
+      Outside of academics, you can find me out enjoying nature, drawing, gaming, and reading! 
+      I am also currently seeking a UX/UI internship where I can contribute to meaningful, user-centered products while continuing to grow as a designer.
+
+  </p>
+</div>
+
+
+<!-- skills -->
+<div id="skills" class="section">
+  <h2>Skills</h2>
+
+  <div class="skills-grid">
+    
+    <!-- Left Column -->
+    <div class="skills-column">
+      <h3>Tools & Technologies</h3>
+      <div class="tags">
+        <span class="tag">Figma</span>
+        <span class="tag">Adobe Photoshop / InDesign</span>
+        <span class="tag">Affinity Suite</span>
+        <span class="tag">Canva</span>
+        <span class="tag">Figma</span>
+        <span class="tag">Tableau</span>
+        <span class="tag">Excel</span>
+        <span class="tag">Git</span>
+      </div>
+
+      <h3>Programming</h3>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">SQL</span>
+        <span class="tag">React</span>
+        <span class="tag">HTML / CSS</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">C++</span>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="skills-column">
+      <h3>UX & Data Skills</h3>
+      <div class="tags">
+        <span class="tag">Data Analysis</span>
+        <span class="tag">Information Architecture</span>
+        <span class="tag">Wireframing</span>
+        <span class="tag">Prototyping</span>
+        <span class="tag">User Research</span>
+        <span class="tag">Contextual Interviews</span>
+
+      </div>
+
+      <h3>Libraries</h3>
+      <div class="tags">
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Matplotlib</span>
+        <span class="tag">Seaborn</span>
+        <span class="tag">Requests</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- projects -->
+<div id="projects" class="section">
+  <h2>Projects</h2>
+
+  <!-- project 1 -->
+  <div class="project">
+    <h3>"FitFinder" an Outfit Sharing App – Product Design (In Progress)</h3>
+    <p>
+      Designing a social platform for sharing and organizing outfits, focused on simplifying outfit planning and inspiration.
+      Using React/Node.js, I designed the UI/UX and defined product direction by prioritizing features and making user-centered design decisions.
+    </p>
+    <div class="tags" style="margin-bottom: 14px;">
+      <span class="tag">Figma</span>
+      <span class="tag">Adobe Photoshop</span>
+      <span class="tag">Fusion 360</span>
+    </div>
+    <div class="links">
+      <a href="https://www.figma.com/proto/RpDIjVptWeMS3zmyasv9kl/ATLAS-Final-Project?node-id=0-1&t=2hNyB3GeSZ1Z3aMb-1">Figma Prototype →</a>
+    </div>
+  </div>
+
+  <!-- personal project 1 -->
+  <div class="project">
+    <h3>Destiny 2 Infographics</h3>
+    <p>
+      Created user-focused infographics to help Destiny 2 players better understand complex game mechanics and activities. 
+      Conducted informal research into player activities  and designed visual solutions that improved clarity and navigation of information.
+      Emphasized visual hierarchy, accessibility, and efficient communication to enhance the overall user experience.
+    </p>
+    <div class="tags" style="margin-bottom: 14px;">
+      <span class="tag">Adobe Photoshop</span>
+      <span class="tag">Affinity Publisher</span>
+      <span class="tag">Visualizations</span>
+    </div>
+    <div class="links">
+      <a href="https://sites.google.com/view/dvalinforge/home">Google Site →</a>
+    </div>
+  </div>
+
+  <!-- project AI  -->
+  <div class="project">
+    <h3>Reddit AI Data Analysis Project</h3>
+    <p>
+        Explored trends in public discussion around artificial intelligence by analyzing a large Reddit dataset. 
+        Used SQL in Google BigQuery to extract and structure relevant data, and Tableau to design visualizations that communicated key insights.
+        This project strengthened my ability to turn raw data into clear narratives that support decision-making and user understanding.
+    </p>
+    <div class="tags" style="margin-bottom: 14px;">
+      <span class="tag">SQL</span>
+      <span class="tag">Tableau</span>
+      <span class="tag">Google BigQuery</span>
+
+    </div>
+    <div class="links">
+      <a href="https://docs.google.com/presentation/d/1pKN-couB9ZHMRUvu1aPUl21mRVorXRH1wm45iqOaDFQ/edit?usp=sharing">Slide Deck →</a>
+    </div>
+  </div>
+
+  <!-- project 3 -->
+  <div class="project">
+    <h3>Project Title</h3>
+    <p>
+      One or two sentences describing what this project does, what problem it solves,
+      and what technologies you used.
+    </p>
+    <div class="tags" style="margin-bottom: 14px;">
+      <span class="tag">Machine Learning</span>
+      <span class="tag">scikit-learn</span>
+    </div>
+    <div class="links">
+      <a href="">GitHub →</a>
+      <a href="#">Case Study →</a>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- education,/ experience -->
+<div id="experience" class="section">
+  <h2>Education</h2>
+
+  <!-- education -->
+  <div class="exp-item">
+    <div class="exp-header">
+      <span class="exp-role">B.A. / M.S. Information Science</span>
+      <span class="exp-date">Aug 2023 – Present</span>
+    </div>
+    <div class="exp-company">University of Colorado Boulder · BAM Program</div>
+    <p class="exp-desc">
+      Enrolled in the BAM program combining a B.S. and M.S. in
+      Information Science, with a prospective graduations in 2027 (B.S.) and 2028 (M.S.). 
+    </p>
+  </div>
+
+
+  <!-- Jobs -->
+  <h2>Experience</h2>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <span class="exp-role">Learning Assistant</span>
+      <span class="exp-date">Spring Semester 2026</span>
+    </div>
+    <div class="exp-company">INFO 2301, Quantitative Reasoning for Information Science · CU Boulder</div>
+    <p class="exp-desc">
+      Facilitated group work and encouraging discussion to help students navigate through statistical reasoning. 
+      I adapted explanations based on students' need and feedback, which strengthened my higher-level communication skills around complex topics. 
+    </p>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <span class="exp-role">Bartender, Cashier</span>
+      <span class="exp-date">May 2025 – Present</span>
+    </div>
+    <div class="exp-company">Torchys' Tacos · Boulder, Colorado</div>
+    <p class="exp-desc">
+      Delivering orders of all types in a fast-paced environment, ensuring efficiency, and accuracy, while balancing multiple requests. 
+      This opportunity also allowed me to strengthen communication skills in a high pressure enviroment by translating customer preferences into decisions that ensured an enjoyable experience. 
+    </p>
+  </div>
+  
+  <div class="exp-item">
+    <div class="exp-header">
+      <span class="exp-role">Manager, Summer Camp Lead</span>
+      <span class="exp-date">January 2022 - August 2024</span>
+    </div>
+    <div class="exp-company">CodeNinjas · Highlands Ranch, Colorado</div>
+    <p class="exp-desc">
+      Led summer coding camps for groups of 10-15 children in a project based coding curriculum. 
+      I adapted teaching styles for multiple types of learners, levels of computer skills, and interest. 
+      I was promoted to a keyholder/manager role in August 2022, where I directly lead other Sensei's in instruction. 
+    </p>
+  </div>
+
+  <!-- campus! -->
+  
+  <h2>Extracurriculars</h2>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <span class="exp-role">Puzzle Club Leadership</span>
+      <span class="exp-date">Fall 2024, Spring 2025</span>
+    </div>
+    <div class="exp-company">Unaffiliated Club · CU Boulder</div>
+    <p class="exp-desc">
+      Within this leadership opportunity, I helped plan events and procure and solve jigsaw puzzles. 
+    </p>
+  </div>
+
+</div>
+
+
+<!-- contact section -->
+<div id="contact" class="section">
+  <h2>Contact</h2>
+  <div class="contact-links">
+    <a href="mailto:lillymirrors@gmail.com">✉ Personal Email</a>
+    <a href="https://linkedin.com/in/yourprofile" target="_blank">↗ linkedin.com</a>
+    <a href="https://github.com/LillianaMirrors" target="_blank">↗ github.com</a>
+  </div>
+</div>
+
+
+<!-- footter -->
+<footer>
+  Lilliana Lear - Information Science - CU Boulder
+</footer>
+
+</body>
+</html>
