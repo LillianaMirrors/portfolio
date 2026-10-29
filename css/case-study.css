@@ -1,0 +1,147 @@
+/* Shared by every case study. Layout: a case study is one route on one solid line (--line), running
+   down the left edge; each step is a stop. A line diagram near the top lists every stop, like the map
+   above a train door. Same tokens as the home page. Each page in projects/ picks its line with
+   <html style="--line: var(--lN)">, matching its line on the home page. */
+:root {
+  color-scheme: dark;
+  --bg: #15171c;
+  --panel: #1d2027;
+  --ink: #f2f3f5;
+  --text: #cfd3da;
+  --dim: #8d94a1;
+  --rule: #2c3039;
+  --l1: #e94f37; /* product design */
+  --l2: #2f9be0; /* ux research */
+  --l3: #f2b632; /* information design */
+  --l4: #34b67a; /* data analysis */
+  --sign: "Archivo", "Arial Narrow", sans-serif;
+  --head: "Jost", "Futura", "Century Gothic", sans-serif;
+  --line: var(--l4); /* default line; pages override on <html> */
+  --rail: 64px;      /* track column */
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sign); font-stretch: 95%; -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+img { max-width: 100%; }
+.page { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 80px; }
+a { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.sign { font-family: var(--head); font-weight: 700; letter-spacing: -.01em; color: var(--ink); line-height: .98; margin: 0; text-wrap: balance; }
+.meta { font-family: var(--sign); font-size: 14.5px; font-variant-numeric: tabular-nums; color: var(--dim); }
+.body { font-size: 17px; line-height: 1.6; margin: 0; max-width: 64ch; }
+
+nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+nav a { text-decoration: none; color: var(--dim); }
+nav a:hover { color: var(--ink); }
+
+/* ---------- header ---------- */
+.head { display: grid; gap: 22px; padding-block: 52px 36px; }
+.head h1 { font-size: clamp(36px, 6vw, 72px); }
+.head h1 + .meta { display: block; margin-top: 10px; }
+.head .body { font-size: 19px; }
+/* cells grow to fill their row, so a wrapped row never leaves an empty grey slot */
+.facts { display: flex; flex-wrap: wrap; gap: 2px; background: var(--rule); border: 2px solid var(--rule); margin: 0; }
+.facts div { flex: 1 1 150px; background: var(--bg); padding: 14px 16px; display: grid; gap: 4px; }
+.facts dt { font-family: var(--sign); font-size: 14px; color: var(--dim); }
+.facts dd { margin: 0; color: var(--ink); font-weight: 700; font-size: 16px; }
+
+/* ---------- line diagram (horizontal) ---------- */
+.diagram-wrap { overflow-x: auto; margin-block: 8px 48px; padding-bottom: 6px; }
+.diagram { position: relative; display: grid; grid-template-columns: repeat(var(--stops, 10), minmax(84px, 1fr)); min-width: calc(var(--stops, 10) * 86px); padding-top: 6px; }
+.diagram::before { content: ""; position: absolute; left: 5%; right: 5%; top: 14px; height: 10px; border-radius: 5px; background: var(--line); }
+.diagram a { position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px; text-decoration: none; text-align: center; padding-inline: 4px; }
+.diagram a::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--ink); margin-top: 2px; }
+.diagram .n { font-family: var(--sign); font-size: 13.5px; font-variant-numeric: tabular-nums; color: var(--dim); }
+.diagram .t { font-family: var(--head); font-weight: 600; font-size: 14px; color: var(--ink); line-height: 1.1; }
+.diagram a:hover .t { text-decoration: underline; }
+
+/* ---------- route ---------- */
+.route { position: relative; padding-left: var(--rail); }
+/* the line is 10px wide at 16–26px; stations are 24px circles centred on it */
+.route::before { content: ""; position: absolute; top: 0; bottom: 0; left: 16px; width: 10px; background: var(--line); border-radius: 0 0 5px 5px; }
+.stop { position: relative; padding-block: 8px 64px; display: grid; gap: 18px; scroll-margin-top: 24px; }
+.stop::before { content: ""; position: absolute; left: calc(-1 * var(--rail) + 9px); top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--ink); z-index: 1; }
+.stop::after { content: ""; position: absolute; left: calc(-1 * var(--rail) + 35px); top: 23px; width: calc(var(--rail) - 47px); height: 2px; background: var(--dim); }
+.stop .meta.n { font-size: 15px; }
+.stop h2 { font-size: clamp(22px, 3vw, 34px); max-width: 26ch; }
+.shot { margin: 0; display: grid; gap: 8px; }
+.shot a { display: block; border: 6px solid var(--ink); border-radius: 4px; background: #fafafa; line-height: 0; }
+.shot img { width: 100%; height: auto; display: block; }
+.shot figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.takeaway { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 28px; align-items: start; }
+.figures { display: grid; gap: 8px; justify-items: end; }
+.figures span { font-family: var(--sign); font-size: 14.5px; font-variant-numeric: tabular-nums; color: var(--ink); border: 1px solid #3a3f4a; border-radius: 3px; padding: 4px 9px; white-space: nowrap; }
+.figures b { font-weight: 500; color: var(--line); }
+
+/* data prep panel */
+.prep { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; background: var(--rule); border: 2px solid var(--rule); }
+.prep div { background: var(--bg); padding: 16px 18px 18px; display: grid; gap: 8px; align-content: start; }
+.prep h3 { font-size: 18px; }
+.prep p { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.prep ul { margin: 0; padding-left: 18px; font-size: 15.5px; line-height: 1.5; display: grid; gap: 4px; }
+.prep b, .list b { color: var(--ink); }
+
+/* star schema */
+.shot.schema { max-width: 760px; }
+.tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; margin: 0; }
+.tables div { display: grid; gap: 4px; }
+.tables dt { font-family: var(--head); font-weight: 600; color: var(--ink); font-size: 17px; }
+.tables dd { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.tables .chips { margin-top: 4px; }
+
+/* context + summary: plain sections that sit off the line */
+.context, .summary { display: grid; gap: 14px; padding-block: 8px 48px; }
+.context h2, .summary h2 { font-size: clamp(22px, 3vw, 34px); }
+.context .n, .summary .n { font-size: 15px; }
+.points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--rule); border: 2px solid var(--rule); }
+.points li { background: var(--bg); padding: 16px 18px; font-size: 16px; line-height: 1.5; }
+.summary { padding-top: 0; }
+.points b { display: block; color: var(--ink); margin-bottom: 4px; }
+.points p { margin: 0; }
+.points ul { margin: 8px 0 0; padding-left: 18px; color: var(--dim); font-size: 15px; }
+.points ul li { background: none; padding: 2px 0; font-size: 15px; }
+
+/* leg: a short note between stops, sitting beside the line without a station */
+.leg { display: grid; gap: 10px; padding-block: 0 56px; }
+.leg .n { font-size: 15px; }
+
+/* plain list of items in one ruled panel */
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; background: var(--rule); border: 2px solid var(--rule); max-width: 760px; }
+.list li { background: var(--bg); padding: 12px 16px; font-size: 16px; line-height: 1.5; }
+
+/* image slot waiting for a screenshot */
+.placeholder { border: 6px solid var(--ink); border-radius: 4px; aspect-ratio: 16 / 9; display: grid; place-items: center; text-align: center; padding: 16px; background: repeating-linear-gradient(135deg, var(--panel) 0 14px, #22262e 14px 28px); }
+
+/* tags, swatches, photo strip */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: 14px; color: var(--ink); border: 1px solid #3a3f4a; border-radius: 3px; padding: 3px 8px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.swatches span { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.swatches i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #3a3f4a; }
+.photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 488px; }
+.photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 4px; }
+.logo { height: 44px; width: auto; justify-self: start; }
+
+/* terminus */
+.terminus { display: grid; gap: 14px; padding-left: var(--rail); position: relative; padding-top: 4px; }
+.terminus::before { content: ""; position: absolute; left: 8px; top: -6px; width: 28px; height: 28px; border-radius: 4px; background: var(--ink); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--ink); }
+.terminus h2 { font-size: clamp(24px, 3.4vw, 38px); }
+.exits { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.exits a { display: inline-flex; gap: 9px; align-items: center; text-decoration: none; font-weight: 700; font-size: 16px; }
+.exits a::before { content: "→"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 3px; background: var(--ink); color: var(--bg); font-size: 14px; }
+.exits a.back::before { content: "←"; }
+.exits a:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  :root { --rail: 48px; }
+  .route::before { left: 8px; }
+  .stop::before { left: calc(-1 * var(--rail) + 1px); }
+  .stop::after { display: none; }
+  .terminus::before { left: -1px; }
+  .prep { grid-auto-flow: row; grid-template-columns: 1fr; }
+  .takeaway { grid-template-columns: 1fr; }
+  .figures { display: flex; flex-wrap: wrap; }
+  .tables, .points { grid-template-columns: 1fr; }
+}

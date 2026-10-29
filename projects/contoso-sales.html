@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" style="--line: var(--l4)">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Power BI Project — Lilliana Lear</title>
+  <meta name="description" content="A ten-page Power BI report answering nine business questions about Contoso's sales.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..800&family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="../css/case-study.css">
+</head>
+
+<body>
+<div class="page">
+  <nav><a class="meta" href="../index.html#work">← Lilliana Lear · All projects</a><span class="meta">Case study</span></nav>
+
+  <header class="head">
+    <div><h1 class="sign">Power BI Project</h1><span class="meta">Information design & data analysis · Solo project</span></div>
+    <p class="body">A ten-page Power BI report for Contoso, a fictional electronics retailer. It answers nine business questions about products, stores, customers, and delivery, built on a star schema of four tables.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Solo project</dd></div>
+      <div><dt>Tool</dt><dd>Power BI</dd></div>
+      <div><dt>Data</dt><dd>1 fact + 3 dimension tables</dd></div>
+      <div><dt>Report</dt><dd>10 pages</dd></div>
+      <div><dt>Period</dt><dd>2021 – 2024</dd></div>
+    </dl>
+    <figure class="shot"><a href="../images/contoso/page-7.jpg"><img src="../images/contoso/page-7.jpg" width="1600" height="908" alt="Monthly revenue and profit for Contoso from 2021 to 2024."></a>
+      <figcaption class="meta"><span>Report page 7 · Monthly sales and profit</span><span>Click any page to open it full size</span></figcaption></figure>
+  </header>
+
+  <section class="context">
+    <span class="meta n">Departure · Why this report</span>
+    <h2 class="sign">One dataset, nine questions</h2>
+    <p class="body">A table of sales transactions can answer almost any question about a business, but only if the right visualization is found. Nine visualizations were created to answer these questions, and provide a differentiated view of the data.</p>
+  </section>
+
+  <!-- line diagram: every stop on this route -->
+  <div class="diagram-wrap">
+    <div class="diagram" style="--stops: 10" aria-label="Report pages">
+      <a href="#schema"><span class="n">00</span><span class="t">Schema</span></a>
+      <a href="#volume"><span class="n">01</span><span class="t">Volume</span></a>
+      <a href="#revenue"><span class="n">02</span><span class="t">Revenue</span></a>
+      <a href="#stores"><span class="n">03</span><span class="t">Stores</span></a>
+      <a href="#profit"><span class="n">04</span><span class="t">Profit</span></a>
+      <a href="#repeat"><span class="n">05</span><span class="t">Repeat buyers</span></a>
+      <a href="#delivery"><span class="n">06</span><span class="t">Delivery</span></a>
+      <a href="#monthly"><span class="n">07</span><span class="t">Monthly</span></a>
+      <a href="#age"><span class="n">08</span><span class="t">Age</span></a>
+      <a href="#gender"><span class="n">09</span><span class="t">Gender</span></a>
+    </div>
+  </div>
+
+  <div class="route">
+
+    <!-- 00 schema + prep -->
+    <section class="stop" id="schema">
+      <span class="meta n">Stop 00 · Star schema</span>
+      <h2 class="sign">How the data fits together</h2>
+      <figure class="shot schema"><a href="../images/contoso/star-schema.jpg"><img src="../images/contoso/star-schema.jpg" width="1390" height="1010" loading="lazy" alt="Power BI model view: factSales linked one-to-many from dimProduct, dimCustomer and dimStore."></a>
+        <figcaption class="meta"><span>Model view</span><span>1 fact table · 3 dimensions</span></figcaption></figure>
+
+      <span class="meta n">Before the first chart: traps in the data</span>
+      <div class="prep">
+        <div><h3 class="sign">The online store</h3><p>The online store makes up just over half of all revenue and hides every physical store. Separating visualizations allows for a clear division between online and physical sales.</p></div>
+        <div><h3 class="sign">Trailing spaces</h3><p>Many fields in the dataset were incorrectly formatted, which could split one brand into two. Standardizing the formatting ensures every row is grouped correctly.</p></div>
+      </div>
+    </section>
+
+    <section class="stop" id="volume">
+      <span class="meta n">Stop 01 · Products by volume</span>
+      <h2 class="sign">What are our top-selling products by volume per category?</h2>
+      <figure class="shot"><a href="../images/contoso/page-1.jpg"><img src="../images/contoso/page-1.jpg" width="1600" height="908" loading="lazy" alt="Bar chart of units sold per product, colored by category, with a manufacturer filter."></a>
+        <figcaption class="meta"><span>Report page 1</span><span>Filter: manufacturer</span></figcaption></figure>
+      <div class="takeaway"><p class="body">A DVD storage binder sells the most units, ahead of two Adventure Works desktop PCs. The manufacturer filter narrows the list to one brand.</p>
+        <div class="figures"><span>Top product <b>102 units</b></span></div></div>
+    </section>
+
+    <section class="stop" id="revenue">
+      <span class="meta n">Stop 02 · Products by revenue</span>
+      <h2 class="sign">What are our top-selling products by sales revenue?</h2>
+      <figure class="shot"><a href="../images/contoso/page-2.jpg"><img src="../images/contoso/page-2.jpg" width="1600" height="908" loading="lazy" alt="Bar chart of revenue per product, colored by category."></a>
+        <figcaption class="meta"><span>Report page 2</span><span>Filter: manufacturer</span></figcaption></figure>
+      <div class="takeaway"><p class="body">One desktop PC earns almost twice as much as the next product. The binder that led on volume is near the bottom here, which is why volume and revenue get separate pages.</p>
+        <div class="figures"><span>Top product <b>≈ $92K</b></span></div></div>
+    </section>
+
+    <section class="stop" id="stores">
+      <span class="meta n">Stop 03 · Stores</span>
+      <h2 class="sign">What are our top-selling stores by sales revenue?</h2>
+      <figure class="shot"><a href="../images/contoso/page-3.jpg"><img src="../images/contoso/page-3.jpg" width="1600" height="908" loading="lazy" alt="Revenue share by store, revenue by store excluding online orders, and revenue share by country."></a>
+        <figcaption class="meta"><span>Report page 3</span><span>3 visuals</span></figcaption></figure>
+      <div class="takeaway"><p class="body">The online store earns just over half of all revenue. With online orders taken out, US stores lead the physical store ranking.</p>
+        <div class="figures"><span>Online share <b>≈ 53%</b></span></div></div>
+    </section>
+
+    <section class="stop" id="profit">
+      <span class="meta n">Stop 04 · Categories</span>
+      <h2 class="sign">What are the most profitable product categories?</h2>
+      <figure class="shot"><a href="../images/contoso/page-4.jpg"><img src="../images/contoso/page-4.jpg" width="1600" height="908" loading="lazy" alt="Bar chart of average net profit by category, with the top two highlighted."></a>
+        <figcaption class="meta"><span>Report page 4</span><span>Top two highlighted</span></figcaption></figure>
+      <div class="takeaway"><p class="body">Home Appliances and TV and Video earn the most profit per sale. Games and Toys earn the least by a wide margin.</p>
+        <div class="figures"><span>Home Appliances <b>≈ $575</b></span><span>Games and Toys <b>&lt; $30</b></span></div></div>
+    </section>
+
+    <section class="stop" id="repeat">
+      <span class="meta n">Stop 05 · Repeat customers</span>
+      <h2 class="sign">Who are our repeat customers, and what do they buy?</h2>
+      <figure class="shot"><a href="../images/contoso/page-5.jpg"><img src="../images/contoso/page-5.jpg" width="1600" height="908" loading="lazy" alt="Repeat customers by country, average order size per country, average customer age gauge, and most bought categories."></a>
+        <figcaption class="meta"><span>Report page 5</span><span>4 visuals</span></figcaption></figure>
+      <div class="takeaway"><p class="body">Most repeat customers live in the US. They're about 52 on average, buy around three items per order, and mostly buy computers and cell phones.</p>
+        <div class="figures"><span>Average age <b>51.9</b></span><span>Items per order <b>2.9 – 3.2</b></span></div></div>
+    </section>
+
+    <section class="stop" id="delivery">
+      <span class="meta n">Stop 06 · Delivery</span>
+      <h2 class="sign">How long do online customers wait for delivery?</h2>
+      <figure class="shot"><a href="../images/contoso/page-6.jpg"><img src="../images/contoso/page-6.jpg" width="1600" height="908" loading="lazy" alt="Histogram of online orders by delivery days from 1 to 8, with 3 days highlighted and an average of 3.03 days."></a>
+        <figcaption class="meta"><span>Report page 6</span><span>Mode highlighted</span></figcaption></figure>
+      <div class="takeaway"><p class="body">Three days is the most common wait. Very few orders take a week or more.</p>
+        <div class="figures"><span>Average wait <b>3.03 days</b></span></div></div>
+    </section>
+
+    <section class="stop" id="monthly">
+      <span class="meta n">Stop 07 · Over time</span>
+      <h2 class="sign">How have monthly sales and profit changed from 2021 to 2024?</h2>
+      <figure class="shot"><a href="../images/contoso/page-7.jpg"><img src="../images/contoso/page-7.jpg" width="1600" height="908" loading="lazy" alt="Monthly revenue and profit from 2021 to 2024."></a>
+        <figcaption class="meta"><span>Report page 7</span><span>Monthly</span></figcaption></figure>
+      <div class="takeaway"><p class="body">Revenue and profit rise and fall together. Both peak around February and drop sharply each April, and the last year runs well below the 2022 peaks.</p>
+        <div class="figures"><span>Peak month <b>≈ $0.54M</b></span></div></div>
+    </section>
+
+    <section class="stop" id="age">
+      <span class="meta n">Stop 08 · Age</span>
+      <h2 class="sign">Which age groups spend the most, and what do they buy?</h2>
+      <figure class="shot"><a href="../images/contoso/page-8.jpg"><img src="../images/contoso/page-8.jpg" width="1600" height="908" loading="lazy" alt="Stacked bars of spending by customer age from 19 to 85, split by product category."></a>
+        <figcaption class="meta"><span>Report page 8</span><span>Ages 19 – 85</span></figcaption></figure>
+      <div class="takeaway"><p class="body">Spending is spread fairly evenly from 19 to 85, with no single age group far ahead. Computers are the biggest category at almost every age.</p>
+        <div class="figures"><span>Biggest category <b>Computers</b></span></div></div>
+    </section>
+
+    <section class="stop" id="gender">
+      <span class="meta n">Stop 09 · Gender</span>
+      <h2 class="sign">Which genders spend the most, and where do they live?</h2>
+      <figure class="shot"><a href="../images/contoso/page-9.jpg"><img src="../images/contoso/page-9.jpg" width="1600" height="908" loading="lazy" alt="Customers by country and gender, profit share by gender, and customer counts by age and gender with a trend line."></a>
+        <figcaption class="meta"><span>Report page 9</span><span>3 visuals</span></figcaption></figure>
+      <div class="takeaway"><p class="body">Men and women are close to evenly split in every country. Men bring in slightly more of the profit, and the trend across ages is almost flat.</p>
+        <div class="figures"><span>Male <b>52.5%</b></span><span>Female <b>47.5%</b></span></div></div>
+    </section>
+  </div>
+
+  <section class="summary">
+    <span class="meta n">Arrival · The big picture</span>
+    <h2 class="sign">What the report shows</h2>
+    <ul class="points">
+      <li><b>Volume and revenue tell different stories.</b> The best seller by units is a cheap DVD binder; the best by revenue is a desktop PC.</li>
+      <li><b>Online dominates.</b> The online store earns just over half of all revenue, so physical stores need their own view to be compared fairly.</li>
+      <li><b>Profit sits in big-ticket categories.</b> Home appliances and TVs earn the most per sale, games and toys the least.</li>
+      <li><b>Customers look alike.</b> Spending is spread evenly across ages and nearly even between men and women, so product mix matters more than demographics.</li>
+    </ul>
+  </section>
+
+  <section class="terminus">
+    <span class="meta">End of the line</span>
+    <h2 class="sign">Next stop: FitFinder</h2>
+    <ul class="exits"><li><a href="fitfinder.html">Next project</a></li><li><a class="back" href="../index.html#work">All projects</a></li><li><a href="../index.html#contact">Get in touch</a></li></ul>
+  </section>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,171 @@
+/* Layout: one transit diagram. Four skill lines begin under the hero (each labelled at its start),
+   run down the center past project stops staggered left and right, and end at the Experience board.
+   Experience is a line diagram over time, so overlapping jobs run in parallel. Contact closes the page.
+   Below 760px the track moves to the left edge and all cards sit to its right. */
+:root {
+  color-scheme: dark;
+  --bg: #15171c;
+  --panel: #1d2027;
+  --ink: #f2f3f5;
+  --text: #cfd3da;
+  --dim: #8d94a1;
+  --rule: #2c3039;
+  --grey-line: #59606d;
+  --l1: #e94f37; /* product design */
+  --l2: #2f9be0; /* ux research */
+  --l3: #f2b632; /* information design */
+  --l4: #34b67a; /* data analysis */
+  --sign: "Archivo", "Arial Narrow", sans-serif;
+  --head: "Jost", "Futura", "Century Gothic", sans-serif;
+
+  /* track geometry: 4 lines of 8px on a 12px pitch = 44px wide, centred in a 112px gap */
+  --gap: 112px;
+  --track: 44px;
+  --reach: calc((var(--gap) - var(--track)) / 2); /* card edge to track edge */
+  --tx: calc(50% - var(--track) / 2);              /* track's left edge within a full-width section */
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--text); font-family: var(--sign); font-stretch: 95%; -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.page { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 80px; }
+a { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* type roles: sign = names; meta = small labels; body = Archivo normal width */
+.sign { font-family: var(--head); font-weight: 700; letter-spacing: -.01em; color: var(--ink); line-height: .95; margin: 0; text-wrap: balance; }
+.meta { font-family: var(--sign); font-size: 14.5px; font-variant-numeric: tabular-nums; color: var(--dim); }
+.body { font-size: 16.5px; line-height: 1.55; margin: 0; }
+
+nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; }
+nav a { text-decoration: none; color: var(--dim); }
+nav a:hover { color: var(--ink); }
+
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px 56px; align-items: end; padding-block: 56px 40px; min-height: 546px; } /* the old poster's height, so text and lines keep their place */
+.intro { display: grid; gap: 22px; }
+.hero h1 { font-size: clamp(46px, 6.6vw, 92px); }
+.hero .body { font-size: 19px; max-width: 40ch; }
+/* ---------- scene: full-bleed photo behind nav, hero and the line origins ----------
+   It runs edge to edge of the viewport, darkens toward the left for the text, and fades
+   into --bg at the bottom so the lines carry on into the page. Shadows keep text and lines legible. */
+.scene { position: relative; isolation: isolate; }
+.scene::before { content: ""; position: absolute; z-index: -1; top: -22px; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  background:
+    linear-gradient(to bottom, rgb(21 23 28 / .55), rgb(21 23 28 / .15) 30%, rgb(21 23 28 / .2) 65%, var(--bg)),
+    linear-gradient(to right, rgb(21 23 28 / .7), rgb(21 23 28 / .1) 65%),
+    url("../images/home/hero.jpg") 40% 45% / cover no-repeat; }
+.scene nav { border-bottom-color: rgb(242 243 245 / .2); }
+.scene nav a, .scene nav .meta { color: var(--text); }
+.scene nav a:hover { color: var(--ink); }
+.scene .sign, .scene .body, .scene .meta { text-shadow: 0 1px 2px rgb(0 0 0 / .6), 0 2px 16px rgb(0 0 0 / .5); }
+.scene .origin i, .legend li::before { filter: drop-shadow(0 1px 3px rgb(0 0 0 / .6)); }
+.legend li { color: var(--ink); }
+
+/* ---------- origin: each line starts here, labelled at its start ---------- */
+.origin { position: relative; height: 128px; }
+.origin i { position: absolute; bottom: 0; width: 8px; border-radius: 4px 4px 0 0; left: calc(var(--tx) + 12px * var(--k)); top: calc(12px + 26px * var(--k)); background: var(--c); }
+.legend { list-style: none; margin: 0; padding: 0; }
+.legend li { position: absolute; display: flex; align-items: center; gap: 10px; white-space: nowrap; top: calc(12px + 26px * var(--k) - 7px); left: calc(var(--tx) + 12px * var(--k) + 8px); }
+.legend li::before { content: ""; height: 2px; width: calc(52px - 12px * var(--k)); background: var(--c); }
+
+/* ---------- projects route ---------- */
+.route { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); padding-block: 72px 56px; }
+.route > .lines { position: absolute; top: 0; bottom: 0; left: var(--tx); width: var(--track); }
+.lines i { position: absolute; top: 0; bottom: 0; width: 8px; left: calc(12px * var(--k)); background: var(--c); }
+
+/* board = station name sign sitting on the track */
+.board { z-index: 2; background: var(--ink); color: var(--bg); padding: 8px 16px 7px; border-radius: 4px; white-space: nowrap; display: flex; gap: 12px; align-items: baseline; }
+.board .sign { color: var(--bg); font-size: 17px; letter-spacing: 0; }
+.board .meta { color: #4a505c; }
+.route .board { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); }
+
+/* cards: staggered, each spans two grid rows so the sides interlock */
+.card { position: relative; background: var(--panel); border-radius: 4px; padding: 22px 24px 24px; margin-bottom: 28px; display: grid; gap: 16px; align-content: start; }
+.card:nth-of-type(odd) { grid-column: 1; }
+.card:nth-of-type(even) { grid-column: 2; }
+.card::before { content: ""; position: absolute; top: 37px; height: 2px; width: var(--reach); background: var(--dim); }
+.card:nth-of-type(odd)::before { left: 100%; }
+.card:nth-of-type(even)::before { right: 100%; }
+/* station marker, spanning lines --i through --i + --n */
+.stn { position: absolute; top: 26px; height: 24px; border-radius: 12px; background: var(--ink); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--ink); z-index: 1; width: calc(24px + 12px * var(--n, 0)); }
+.card:nth-of-type(odd) .stn { left: calc(100% + var(--reach) - 8px + 12px * var(--i, 0)); }
+.card:nth-of-type(even) .stn { left: calc(-1 * var(--reach) - var(--track) - 8px + 12px * var(--i, 0)); }
+
+.card h3 { font-size: clamp(22px, 2.6vw, 32px); }
+.card h3 + .meta { display: block; margin-top: 7px; }
+.foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 20px; align-items: end; border-top: 1px solid var(--rule); padding-top: 14px; }
+.foot .label { display: block; font-size: 14px; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-family: var(--sign); font-size: 14px; color: var(--ink); border: 1px solid #3a3f4a; border-radius: 3px; padding: 3px 8px; }
+.exits { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; justify-items: start; }
+.exits a { display: inline-flex; gap: 9px; align-items: center; text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.exits a::before { content: "→"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 3px; background: var(--ink); color: var(--bg); font-size: 14px; }
+.exits a:hover { text-decoration: underline; }
+
+/* ---------- experience: line diagram over time ---------- */
+.history { display: grid; gap: 28px; }
+.history > .board { justify-self: center; margin-top: -2px; }
+.about { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; max-width: 760px; justify-self: center; }
+.about img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid var(--ink); display: block; }
+.about .body { max-width: 62ch; }
+
+/* the time scale runs Jan 2022 (0%) to Jan 2027 (100%); 20% per year */
+.diagram { border-top: 1px solid var(--rule); }
+.lane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 0 32px; border-bottom: 1px solid var(--rule); }
+.who { padding-block: 16px 18px; display: grid; gap: 6px; align-content: start; }
+.who h3 { font-size: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.who .body { font-size: 15px; }
+.now-chip { font-family: var(--sign); font-size: 12.5px; font-weight: 600; color: var(--bg); background: var(--ink); padding: 2px 6px; border-radius: 3px; font-stretch: 100%; }
+.time { position: relative; min-height: 44px; background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 20%); }
+.time::after { content: ""; position: absolute; top: 0; bottom: -1px; left: 95%; border-left: 2px dashed var(--ink); opacity: .55; }
+.seg { position: absolute; top: 22px; height: 8px; border-radius: 4px; left: var(--a); width: calc(var(--b) - var(--a)); background: var(--grey-line); }
+.seg::before, .seg::after { content: ""; position: absolute; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--ink); }
+.seg::before { left: -6px; }
+.seg::after { right: -6px; }
+.seg.open { background: var(--ink); border-radius: 4px 0 0 4px; }
+.seg.open::after { display: none; }
+.seg.planned { background: repeating-linear-gradient(90deg, var(--grey-line) 0 6px, transparent 6px 11px); border-radius: 0; }
+.seg.planned::before { display: none; }
+.axis .who { padding-block: 10px; }
+.axis .time { min-height: 34px; background: none; }
+.axis .time::after { display: none; }
+.axis .yr { position: absolute; bottom: 8px; left: var(--a); padding-left: 6px; border-left: 1px solid var(--dim); line-height: 1; }
+.axis .here { position: absolute; bottom: 6px; right: 5%; transform: translateX(1px); padding: 3px 8px; border-radius: 3px; background: var(--ink); color: var(--bg); font-weight: 500; white-space: nowrap; }
+.axis .here::after { content: ""; position: absolute; right: -1px; bottom: -6px; border-right: 2px solid var(--ink); height: 6px; }
+
+/* ---------- contact ---------- */
+.terminus { display: grid; justify-items: center; text-align: center; gap: 14px; padding-top: 72px; }
+.terminus h2 { font-size: clamp(28px, 4vw, 46px); }
+.contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; align-items: baseline; font-size: 17px; }
+.contact a { font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--ink); }
+
+/* ---------- narrow: track on the left ---------- */
+@media (max-width: 760px) {
+  :root { --gap: 64px; --tx: 4px; }
+  .hero { grid-template-columns: minmax(0, 1fr); padding-bottom: 28px; min-height: 0; }
+  .scene::before { background-image:
+    linear-gradient(to bottom, rgb(21 23 28 / .6), rgb(21 23 28 / .35) 40%, rgb(21 23 28 / .35) 70%, var(--bg)),
+    url("../images/home/hero-sm.jpg"); background-size: cover; background-position: 38% 50%; }
+  .origin { height: 132px; }
+  .route { grid-template-columns: minmax(0, 1fr); padding-left: var(--gap); }
+  .route .board { left: 0; transform: none; }
+  .card:nth-of-type(n) { grid-column: 1; grid-row: auto !important; }
+  .card:nth-of-type(n)::before { left: auto; right: 100%; width: calc(var(--gap) - 48px); }
+  .card:nth-of-type(n) .stn { left: calc(-1 * var(--gap) + 4px - 8px + 12px * var(--i, 0)); }
+  .foot { grid-template-columns: 1fr; }
+  .history > .board { justify-self: start; }
+  .about { justify-self: start; grid-template-columns: 1fr; }
+  .lane { grid-template-columns: minmax(0, 1fr); }
+  .axis .who { display: none; }
+  .who { padding-bottom: 4px; }
+  .time { min-height: 40px; }
+  .terminus { justify-items: start; text-align: left; }
+  .contact { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .origin i { animation: grow .7s cubic-bezier(.2,.7,.2,1) both; transform-origin: bottom; animation-delay: calc(.08s * var(--k)); }
+  @keyframes grow { from { transform: scaleY(.2); } }
+}

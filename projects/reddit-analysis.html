@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" style="--line: var(--l4)">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Reddit AI Analysis — Lilliana Lear</title>
+  <meta name="description" content="How writing communities on Reddit talked about LLMs as they arrived, traced with SQL and Tableau.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..800&family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="../css/case-study.css">
+</head>
+
+<body>
+<div class="page">
+  <nav><a class="meta" href="../index.html#work">← Lilliana Lear · All projects</a><span class="meta">Case study</span></nav>
+
+  <header class="head">
+    <div><h1 class="sign">Reddit AI Analysis</h1><span class="meta">Information design & data analysis · Course project</span></div>
+    <p class="body">How writing communities talked about LLMs as they arrived. As large language models went mainstream, the conversation around them got loud — but the loudest voices weren't always the most interesting ones. I was drawn specifically to writing subreddits: communities with a genuine stake in the question of what AI-generated text meant for their craft. This project used SQL and Tableau to trace how those conversations evolved and what they actually said.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Solo: analysis & visualization</dd></div>
+      <div><dt>Tools</dt><dd>SQL · Google BigQuery · Tableau</dd></div>
+      <div><dt>Dataset</dt><dd>Reddit public comment data via BigQuery</dd></div>
+    </dl>
+    <ul class="exits"><li><a href="https://docs.google.com/presentation/d/1pKN-couB9ZHMRUvu1aPUl21mRVorXRH1wm45iqOaDFQ/edit?usp=sharing" target="_blank" rel="noopener">Slide deck</a></li></ul>
+  </header>
+
+  <section class="context">
+    <span class="meta n">Departure · Why this question</span>
+    <h2 class="sign">The question</h2>
+    <p class="body">General discourse about AI tends to flatten into two camps — utopian enthusiasm or existential dread. Writing communities on Reddit were a more nuanced place to look. Writers had practical, specific concerns: would LLMs devalue their work? Would editors start preferring AI copy? Was using these tools for research or outlining cheating, or just efficient?</p>
+    <p class="body">I wanted to see whether that nuance showed up in the data — how volume of discussion correlated with major LLM releases, what terms dominated, and whether sentiment shifted over time as the tools became more capable and more widely used.</p>
+    <ul class="list"><li><b>Focus area:</b> writing subreddits — communities where the arrival of LLMs wasn't just a tech topic but a direct challenge to the community's identity and livelihood.</li></ul>
+  </section>
+
+  <!-- line diagram: every stop on this route -->
+  <div class="diagram-wrap">
+    <div class="diagram" style="--stops: 4" aria-label="Process">
+      <a href="#extract"><span class="n">01</span><span class="t">Extract</span></a>
+      <a href="#structure"><span class="n">02</span><span class="t">Structure</span></a>
+      <a href="#visualize"><span class="n">03</span><span class="t">Visualize</span></a>
+      <a href="#charts"><span class="n">04</span><span class="t">Charts</span></a>
+    </div>
+  </div>
+
+  <div class="route">
+    <section class="stop" id="extract">
+      <span class="meta n">Stop 01 · Extract</span>
+      <h2 class="sign">Data extraction with SQL in BigQuery</h2>
+      <p class="body">Queried Reddit's public dataset in Google BigQuery, filtering for relevant subreddits and keywords related to AI writing tools. Writing the queries to be precise — capturing genuine discussion rather than noise — required multiple iterations of keyword refinement.</p>
+    </section>
+
+    <section class="stop" id="structure">
+      <span class="meta n">Stop 02 · Structure</span>
+      <h2 class="sign">Structuring the data</h2>
+      <p class="body">Transformed raw comment data into structured tables: volume over time, top terms, subreddit breakdown, and approximate sentiment categories. The goal was to make patterns visible that wouldn't be apparent from reading individual posts.</p>
+    </section>
+
+    <section class="stop" id="visualize">
+      <span class="meta n">Stop 03 · Visualize</span>
+      <h2 class="sign">Visualization in Tableau</h2>
+      <p class="body">Designed charts to tell a story, not just display data. Each visualization answered a specific question — volume over time, topic clustering, sentiment distribution — and the deck was structured so the visualizations built on each other.</p>
+    </section>
+
+    <section class="stop" id="charts">
+      <span class="meta n">Stop 04 · Charts</span>
+      <h2 class="sign">Visualizations</h2>
+      <!-- replace the placeholder with: <a href="../images/reddit/tableau.jpg"><img src="../images/reddit/tableau.jpg" alt="Tableau visualization"></a> -->
+      <figure class="shot"><div class="placeholder"><span class="meta">Tableau visualization screenshot<br>Add image: images/reddit/tableau.jpg</span></div></figure>
+    </section>
+  </div>
+
+  <section class="summary">
+    <span class="meta n">Arrival · The big picture</span>
+    <h2 class="sign">What I found</h2>
+    <ul class="points">
+      <li><b>Spikes tied to releases.</b> Discussion volume in writing communities spiked sharply around major LLM announcements — particularly ChatGPT's public launch — then sustained at a higher baseline than before, suggesting the conversation shifted from reaction to ongoing negotiation.</li>
+      <li><b>Anxiety over enthusiasm.</b> Writing subreddits skewed more skeptical than the broader AI discussion on Reddit. Recurring themes were authenticity, devaluation of craft, and concern about publishers and clients preferring cheaper AI-generated alternatives.</li>
+      <li><b>Practical vs. existential.</b> Two distinct conversation types emerged: practical threads about using AI as a tool (outlining, research, drafting) and existential threads about what AI meant for writing as a profession. They rarely intersected.</li>
+      <li><b>The LLM terminology shift.</b> Early posts used "AI writing" generically. Over time, specific terms — ChatGPT, LLM, generative AI — became dominant, reflecting how the community's understanding of the technology became more precise as it became more present.</li>
+    </ul>
+  </section>
+
+  <section class="context">
+    <span class="meta n">Looking back</span>
+    <h2 class="sign">Reflection</h2>
+    <p class="body">What drew me to this topic was the specificity of writing communities as a case study — they weren't just observing AI from a distance, they were being directly affected by it. That made the data richer and more human than a general sentiment analysis would have been.</p>
+    <p class="body">The hardest part was making SQL queries that captured intent rather than just keywords. A post mentioning "ChatGPT" in a writing subreddit could be a panicked rant, a neutral how-to, or an excited experiment — and collapsing those into a single count would have told a misleading story. Refining the queries to separate signal from noise was where most of the work actually happened.</p>
+    <p class="body">This project deepened my belief that data visualization is fundamentally a communication problem — the technical steps are learnable, but deciding what story to tell and what to leave out is the real design work.</p>
+  </section>
+
+  <section class="terminus">
+    <span class="meta">End of the line</span>
+    <h2 class="sign">Next stop: Power BI Project</h2>
+    <ul class="exits"><li><a href="contoso-sales.html">Next project</a></li><li><a href="https://docs.google.com/presentation/d/1pKN-couB9ZHMRUvu1aPUl21mRVorXRH1wm45iqOaDFQ/edit?usp=sharing" target="_blank" rel="noopener">Slide deck</a></li><li><a class="back" href="../index.html#work">All projects</a></li><li><a href="../index.html#contact">Get in touch</a></li></ul>
+  </section>
+</div>
+</body>
+
+</html>

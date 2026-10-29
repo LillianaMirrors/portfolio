@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" style="--line: var(--l1)">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FitFinder — Lilliana Lear</title>
+  <meta name="description" content="FitFinder, a social platform for sharing and organizing outfits: UI/UX design and product direction.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..800&family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="../css/case-study.css">
+</head>
+
+<body>
+<div class="page">
+  <nav><a class="meta" href="../index.html#work">← Lilliana Lear · All projects</a><span class="meta">Case study</span></nav>
+
+  <header class="head">
+    <img src="../images/fitfinder/logo.svg" alt="FitFinder logo" class="logo">
+    <div><h1 class="sign">FitFinder</h1><span class="meta">Product design · In progress</span></div>
+    <p class="body">A social outfit discovery and sharing platform. FitFinder is a community-driven fashion app where users can upload, browse, and save outfit inspiration. On a small team, I designed the UI/UX and set the product direction by deciding which features came first, then helped build the React frontend on top of the Express/MongoDB API my teammates built.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>UI/UX design · Product direction</dd></div>
+      <div><dt>Status</dt><dd>In progress</dd></div>
+      <div><dt>Tools</dt><dd>React · Tailwind CSS · REST APIs</dd></div>
+    </dl>
+    <ul class="exits"><li><a href="https://fit-finder.org" target="_blank" rel="noopener">Live site</a></li><li><a href="https://github.com/LillianaMirrors/FitFinder" target="_blank" rel="noopener">GitHub repo</a></li></ul>
+    <!-- real outfit photos uploaded to the app -->
+    <figure class="shot">
+      <div class="photos">
+        <img src="../images/fitfinder/outfit-1.jpg" width="900" height="1200" alt="Outfit post: grey crewneck sweatshirt and cream corduroy pants, posed on a purple couch with a Polaroid camera.">
+        <img src="../images/fitfinder/outfit-2.jpg" width="900" height="1200" alt="Outfit post: grey polo and light chinos, standing in front of a teal wall.">
+      </div>
+      <figcaption class="meta"><span>Real outfits uploaded by users on fit-finder.org</span></figcaption>
+    </figure>
+  </header>
+
+  <section class="context">
+    <span class="meta n">Departure · Why this app</span>
+    <h2 class="sign">The problem</h2>
+    <p class="body">Outfit inspiration is scattered across Pinterest, Instagram, and niche blogs — none of which are built specifically for outfit discovery. Existing platforms bury clothing details, don't let you save outfits into personal collections, and offer no way to see what real people in your community are actually wearing.</p>
+    <p class="body">The goal was to build something focused: a space dedicated entirely to outfit sharing, where every interaction — browsing, saving, creating — is designed to feel lightweight and enjoyable.</p>
+  </section>
+
+  <!-- line diagram: every stop on this route -->
+  <div class="diagram-wrap">
+    <div class="diagram" style="--stops: 7" aria-label="My approach">
+      <a href="#scoping"><span class="n">01</span><span class="t">Scoping</span></a>
+      <a href="#wireframes"><span class="n">02</span><span class="t">Wireframes</span></a>
+      <a href="#build"><span class="n">03</span><span class="t">Build</span></a>
+      <a href="#iterate"><span class="n">04</span><span class="t">Iterate</span></a>
+      <a href="#features"><span class="n">05</span><span class="t">Features</span></a>
+      <a href="#system"><span class="n">06</span><span class="t">Design system</span></a>
+      <a href="#stack"><span class="n">07</span><span class="t">Tech stack</span></a>
+    </div>
+  </div>
+
+  <div class="route">
+    <section class="stop" id="scoping">
+      <span class="meta n">Stop 01 · Scoping</span>
+      <h2 class="sign">Scoping the UI with the team</h2>
+      <p class="body">Collaborated with teammates to define which features to build first and what the API contracts would look like. This early alignment meant I could design screens around real data shapes rather than placeholder assumptions.</p>
+    </section>
+
+    <section class="stop" id="wireframes">
+      <span class="meta n">Stop 02 · Wireframes</span>
+      <h2 class="sign">Wireframing & information architecture</h2>
+      <p class="body">Sketched out core user flows — browse, create, save, profile — before writing any code. Focused on navigation clarity so users could orient themselves in the app without instruction.</p>
+    </section>
+
+    <section class="stop" id="build">
+      <span class="meta n">Stop 03 · Build</span>
+      <h2 class="sign">Building the frontend against live APIs</h2>
+      <p class="body">Built the UI in React with Tailwind CSS, connecting components to the Express/MongoDB endpoints as teammates completed them. Handled loading states, error cases, and optimistic UI updates to keep interactions feeling responsive.</p>
+    </section>
+
+    <section class="stop" id="iterate">
+      <span class="meta n">Stop 04 · Iterate</span>
+      <h2 class="sign">Iterate on real usage</h2>
+      <p class="body">Refined interactions as friction surfaced — the create-outfit flow went through multiple revisions, and the gallery filtering logic was rewritten once we saw how people actually used tags.</p>
+    </section>
+
+    <section class="stop" id="features">
+      <span class="meta n">Stop 05 · Features</span>
+      <h2 class="sign">Key features</h2>
+      <ul class="points">
+        <li><b>Outfit gallery</b><p>A filterable, sortable feed for browsing community outfits. Users can filter by gender and style tags (minimal, streetwear, vintage, Y2K, etc.) and sort by popularity, recency, or trending.</p>
+          <ul><li>Tag-based filtering</li><li>Sort by popularity or recency</li><li>Responsive card grid layout</li></ul></li>
+        <li><b>Create outfit</b><p>A full outfit creation flow with built-in image cropping, tag selection, and optional product links so creators can share exactly where each piece is from.</p>
+          <ul><li>Multi-image upload with crop tool</li><li>Up to 8 tagged piece links</li><li>Profanity filter on content</li></ul></li>
+        <li><b>Bookmark collections</b><p>Users can organize saved outfits into named groups — "Summer Inspo", "Work Fits", etc. — making it easy to revisit curated inspiration without scrolling through everything.</p>
+          <ul><li>Custom named groups</li><li>Move outfits between collections</li><li>Dedicated group pages</li></ul></li>
+        <li><b>User profiles</b><p>Expressive profile pages with a banner, bio, style preferences, and tabbed views for posts, liked outfits, and bookmark collections.</p>
+          <ul><li>Follow / unfollow</li><li>Favorite season & style tags</li><li>Profile + banner images</li></ul></li>
+        <li><b>Notifications</b><p>Real-time like and follow notifications keep users engaged without being intrusive — a small bell in the nav shows unread count at a glance.</p>
+          <ul><li>Like and follow alerts</li><li>Unread count indicator</li><li>Mark all as read</li></ul></li>
+        <li><b>Dark / light mode</b><p>Full theme support with a persistent user preference. Both modes were designed intentionally — not just a color inversion — so the brand feel stays consistent.</p>
+          <ul><li>Persistent theme preference</li><li>Theme-aware all components</li><li>Smooth toggle transition</li></ul></li>
+      </ul>
+    </section>
+
+    <section class="stop" id="system">
+      <span class="meta n">Stop 06 · Design system</span>
+      <h2 class="sign">Design system</h2>
+      <p class="body">I established a consistent visual language from the start — defining a color palette, type scale, and reusable component patterns that carried through the entire React implementation via CSS variables and Tailwind config.</p>
+      <div class="prep">
+        <div><h3 class="sign">Color palette</h3>
+          <div class="swatches">
+            <span><i style="background: #E11D48"></i>Brand rose #E11D48</span>
+            <span><i style="background: #1C0D12"></i>Dark #1C0D12</span>
+            <span><i style="background: #FFF2F5"></i>Light BG #FFF2F5</span>
+            <span><i style="background: #15803D"></i>Success #15803D</span>
+          </div></div>
+        <div><h3 class="sign">Typography</h3>
+          <p><b>Outfit</b> — display headings, brand name. Chosen for its geometric confidence and fashion-forward feel.</p>
+          <p><b>Work Sans</b> — all body copy and UI labels. Readable at small sizes, pairs cleanly with Outfit without competing.</p></div>
+        <div><h3 class="sign">Interaction patterns</h3>
+          <ul><li>GSAP animations for page entrances and the animated home grid</li><li>Glassmorphism cards with blur backgrounds for depth</li><li>Toast notifications for non-blocking user feedback</li><li>Modal confirmations for destructive actions (delete outfit)</li><li>Image crop tool inline in the create flow — no external redirects</li></ul></div>
+      </div>
+    </section>
+
+    <section class="stop" id="stack">
+      <span class="meta n">Stop 07 · Tech stack</span>
+      <h2 class="sign">Tech stack</h2>
+      <dl class="tables">
+        <div><dt>Frontend</dt><dd class="chips"><span>React 19</span><span>Vite</span><span>Tailwind CSS</span><span>React Router</span><span>GSAP</span><span>Clerk Auth</span></dd></div>
+        <div><dt>Backend</dt><dd class="chips"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Multer</span></dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="context">
+    <span class="meta n">Arrival · Looking back</span>
+    <h2 class="sign">Reflection</h2>
+    <p class="body">Working alongside teammates who owned the backend taught me a lot about how design decisions ripple into API contracts — and vice versa. I got comfortable reading endpoints I didn't write, anticipating edge cases in the data, and advocating for API changes when the response shape made the UI harder than it needed to be.</p>
+    <p class="body">The biggest frontend challenge was the create-outfit flow. An early version had too many steps and felt clunky — collapsing the form and introducing the inline crop tool brought it down to a single, continuous interaction that felt far more natural.</p>
+    <p class="body">This project is ongoing — next priorities include polishing the mobile experience and more structured usability testing to surface remaining friction points.</p>
+  </section>
+
+  <section class="terminus">
+    <span class="meta">End of the line</span>
+    <h2 class="sign">Next stop: Lectern</h2>
+    <ul class="exits"><li><a href="lectern.html">Next project</a></li><li><a href="https://fit-finder.org" target="_blank" rel="noopener">Live site</a></li><li><a href="https://github.com/LillianaMirrors/FitFinder" target="_blank" rel="noopener">GitHub repo</a></li><li><a class="back" href="../index.html#work">All projects</a></li><li><a href="../index.html#contact">Get in touch</a></li></ul>
+  </section>
+</div>
+</body>
+
+</html>
