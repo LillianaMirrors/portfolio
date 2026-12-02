@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" style="--line: var(--l4)">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>F1 Data Visualization — Lilliana Lear</title>
+  <meta name="description" content="Three business questions about Formula 1, answered from every race result since 1950 with hand-built SVG, Canvas and D3.js charts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..800&family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="../css/case-study.css">
+  <link rel="stylesheet" href="../css/f1-charts.css">
+  <script defer src="../js/f1/data.js"></script>
+  <script defer src="../js/f1/grid-svg.js"></script>
+  <script defer src="../js/f1/reliability-canvas.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <script defer src="../js/f1/dynasties-d3.js"></script>
+</head>
+
+<body>
+<div class="page aligned open ruled">
+  <nav><a class="meta" href="../index.html#work">← Lilliana Lear · All projects</a><span class="meta">Case study</span></nav>
+
+  <header class="head">
+    <div><h1 class="sign">F1 Data Visualization</h1><span class="meta">Information design & data analysis · Course project, INFO 3402</span></div>
+    <p class="body">Every Formula 1 race result since 1950, read through three business questions a team, an engineer and a sponsor would ask. Each question gets one chart, each built a different way: hand-built SVG, raw Canvas, and D3.js. The analysis was shared with Claude Code, my AI pair.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Questions, analysis, design</dd></div>
+      <div><dt>AI</dt><dd>Claude Code · code</dd></div>
+      <div><dt>Tools</dt><dd>JavaScript · SVG · Canvas · D3.js</dd></div>
+      <div><dt>Dataset</dt><dd>F1DB race results · 27,775 rows</dd></div>
+    </dl>
+    <ul class="headline">
+      <li><b>53%</b><span>of pole positions won since 2010, up from 38% in 1950–79</span></li>
+      <li><b>48% vs. 6%</b><span>of 2026 starts ended by mechanical failure: Honda- vs. Mercedes-powered cars</span></li>
+      <li><b>7</b><span>straight seasons Mercedes won the most races (2014–20)</span></li>
+    </ul>
+    <ul class="exits"><li><a href="https://github.com/f1db/f1db" target="_blank" rel="noopener">F1DB source</a></li><li><a href="../data/f1-race-results.csv">The CSV</a></li></ul>
+  </header>
+
+  <section class="context ai" id="ai">
+    <h2 class="sign">How I worked with AI</h2>
+    <p class="body">For a signficant majority of my projects, I typically haven't used much AI. This specific project I was allowed to use some for creating the visualizations. I did the majority of analysis however I did find places where the agent had just made desisions that were better for the question.</p>
+    <div class="prep">
+      <div><h3 class="sign">My work</h3><ul>
+        <li>I specifically chose the topic, because I knew the data was accessible.</li>
+        <li>After finding the best dataset, I thought of 3 questions that would work, and had claude make visualizations.</li>
+        <li>I found that asking claude for the visualization was the easy part, the hard part was refining the design. </li>
+      </ul></div>
+      <div><h3 class="sign">What I offloaded to Claude</h3><ul>
+        <li>Wrote the SVG, Canvas and D3.js charts</li>
+        <li>Did the legwork for what rule changes were noted.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="context">
+    <h2 class="sign">Three business questions</h2>
+    <p class="body">F1 teams compete for prize money and sponsors, and the sport sells unpredictability. Each question maps to a decision someone in that business has to make.</p>
+    <ul class="list questions">
+      <li><b>Strategy: does qualifying decide the race?</b><span>Build the car for one-lap pace or race pace?</span></li>
+      <li><b>Engineering risk: how often do cars still break?</b><span>And what happens when the rules reset?</span></li>
+      <li><b>Commercial: how long do dynasties last?</b><span>When should a sponsor pick a team?</span></li>
+    </ul>
+    <div class="prep">
+      <div><h3 class="sign">Source</h3><p>F1DB race results: one row per driver per race, from the 1950 British GP to the 2026 Qatar GP.</p></div>
+      <div><h3 class="sign">Cleaning</h3><p>Kept 9 of 34 columns and dropped 1,782 entries that never started.</p></div>
+      <div><h3 class="sign">Definitions</h3><p>A start took the green flag. 197 free-text retirement reasons grouped into mechanical, crash, or other.</p></div>
+    </div>
+  </section>
+
+  <div class="diagram-wrap">
+    <div class="diagram" style="--stops: 3" aria-label="Questions">
+      <a href="#grid"><span class="n">01</span><span class="t">Qualifying</span></a>
+      <a href="#reliability"><span class="n">02</span><span class="t">Reliability</span></a>
+      <a href="#dynasties"><span class="n">03</span><span class="t">Dynasties</span></a>
+    </div>
+  </div>
+
+  <div class="route ends">
+    <section class="stop" id="grid">
+      <h2 class="sign">Does qualifying decide the race?</h2>
+      <p class="body">If the starting order holds, a team should spend on one-lap pace. How often does each grid slot turn into a win or a podium?</p>
+
+      <figure class="viz" id="viz-grid">
+        <h3 class="sign">Share of starts from each grid slot that <span data-metric-text>won the race</span></h3>
+        <div class="viz-bar">
+          <ul class="key meta" aria-label="Eras"></ul>
+          <div class="toggle" role="group" aria-label="Outcome"><button type="button" data-metric="win" aria-pressed="true">Win</button><button type="button" data-metric="podium" aria-pressed="false">Podium</button></div>
+        </div>
+        <div class="plot"><p class="status meta">Loading 27,775 race results…</p></div>
+        <figcaption class="meta"><span>Hand-built SVG, no libraries: few marks and crisp text suit the DOM</span><span>Hover, or focus and use ← → keys</span></figcaption>
+        <details class="data"><summary class="meta">Data table</summary><div class="table-wrap"></div></details>
+      </figure>
+
+      <div class="takeaway">
+        <p class="body">The grid matters more than ever: pole converts to a win 53% of the time since 2010, up from 38% in 1950–79. Saturday now sets most of Sunday's result, so qualifying pace is where development money pays.</p>
+        <div class="figures"><span><b>53%</b> pole-to-win since 2010</span><span><b>88%</b> of 2010–26 winners started top 3</span><span><b>29</b> wins ever from beyond P10</span></div>
+      </div>
+    </section>
+
+    <section class="stop" id="reliability">
+      <h2 class="sign">How often do cars still break?</h2>
+      <p class="body">A retirement is lost points, and for an engine maker a public failure. Every retirement, sorted by cause, with the major rule changes marked. Pick a season to see which engine makers broke down.</p>
+
+      <figure class="viz" id="viz-reliability">
+        <h3 class="sign">Share of race starts that ended in retirement, by cause</h3>
+        <div class="viz-bar"><ul class="key meta" aria-label="Retirement causes"></ul></div>
+        <div class="plot overview"><p class="status meta">Loading 27,775 race results…</p></div>
+        <div class="drill">
+          <h4 class="sign drill-title">2026: mechanical failure rate by engine maker</h4>
+          <p class="meta">Click any season above, or a year in the list below, to compare its engine makers. Each bar is split by team: a segment is that team's failures as a share of all starts with that engine, so the segments add up to the bar. Hover a segment for the team. Makers with fewer than 10 starts that season are left out.</p>
+          <div class="plot detail"></div>
+          <details class="data"><summary class="meta">Data table: this season by engine maker</summary><div class="table-wrap"></div></details>
+        </div>
+        <div class="rules">
+          <h4 class="meta diamond">Major regulation changes</h4>
+          <ol>
+            <li data-year="1954"><b>1954</b><span>2.5-litre engines</span></li>
+            <li data-year="1961"><b>1961</b><span>1.5-litre engines</span></li>
+            <li data-year="1966"><b>1966</b><span>3-litre engines</span></li>
+            <li data-year="1983"><b>1983</b><span>Flat floors required, ending ground-effect cars</span></li>
+            <li data-year="1989"><b>1989</b><span>Turbos banned; 3.5-litre engines</span></li>
+            <li data-year="1995"><b>1995</b><span>Engines cut to 3 litres</span></li>
+            <li data-year="1998"><b>1998</b><span>Narrower cars, grooved tyres</span></li>
+            <li data-year="2004"><b>2004</b><span>Engines must last a whole race weekend (two from 2005)</span></li>
+            <li data-year="2006"><b>2006</b><span>2.4-litre V8s replace V10s</span></li>
+            <li data-year="2009"><b>2009</b><span>Aero overhaul, slick tyres, KERS hybrid boost</span></li>
+            <li data-year="2014"><b>2014</b><span>1.6-litre V6 turbo-hybrid power units</span></li>
+            <li data-year="2017"><b>2017</b><span>Wider cars and tyres</span></li>
+            <li data-year="2022"><b>2022</b><span>Ground-effect aerodynamics return</span></li>
+            <li data-year="2026"><b>2026</b><span>New power units, about half electric; active aero</span></li>
+          </ol>
+        </div>
+        <figcaption class="meta"><span>Canvas, no libraries: two charts redrawn on every hover with no DOM cost</span><span>Hover, or focus and use ← → keys; Enter opens a season</span></figcaption>
+        <details class="data all"><summary class="meta">Data table: all seasons</summary><div class="table-wrap"></div></details>
+      </figure>
+
+      <div class="takeaway">
+        <p class="body">Mechanical failures fell from 48% of starts in 1986 to 3% in 2025, while crashes never trended; the 2004 engine-life rule brought the largest one-year drop since 1971. New rules reverse it: every major change since 2006 raised breakdowns in its first season. And the breakdowns land on one engine maker. In 2026, Honda-powered cars failed in 48% of starts and Mercedes-powered ones in 6%, the same split as 2014 (Renault 24%, Mercedes 6%). Both times, Mercedes won the most races.</p>
+        <div class="figures"><span><b>48%</b> mechanical DNFs, 1986</span><span><b>3%</b> in 2025</span><span><b>6 of 6</b> rule changes since 2006 raised DNFs</span><span><b>48% vs. 6%</b> Honda vs. Mercedes engines, 2026</span></div>
+      </div>
+    </section>
+
+    <section class="stop" id="dynasties">
+      <h2 class="sign">How long do dynasties last?</h2>
+      <p class="body">Sponsors want a winning car; the sport needs close racing. Each column splits one season's wins by team. Choose a team to isolate it.</p>
+
+      <figure class="viz" id="viz-dynasties">
+        <h3 class="sign">Share of each season's race wins, by team</h3>
+        <ul class="key filter meta" aria-label="Isolate a team"></ul>
+        <p class="readout meta" aria-live="polite">All teams. Choose a team above to isolate its share of wins.</p>
+        <div class="plot"><p class="status meta">Loading 27,775 race results…</p></div>
+        <figcaption class="meta"><span>D3.js: stack layout, scales, and the animated isolate</span><span class="diamond">Major rule reset</span><span>Hover, or focus and use ← → keys</span></figcaption>
+        <details class="data"><summary class="meta">Data table</summary><div class="table-wrap"></div></details>
+      </figure>
+
+      <div class="takeaway">
+        <p class="body">Dynasties are normal: Mercedes topped the wins for seven straight seasons and Red Bull won 21 of 22 races in 2023. The order changes at rule resets, with Mercedes taking over in 2014 and again in 2026.</p>
+        <div class="figures"><span><b>7</b> straight seasons, Mercedes</span><span><b>95%</b> of wins, Red Bull 2023</span><span><b>2014 · 2026</b> Mercedes on top in a reset year</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="context">
+    <h2 class="sign">The recommendation</h2>
+    <p class="body">The clear response from franchise wins is the need to plan around the rule cycle. Under stable rules, cars rarely break and the same team keeps winning, so the edge goes to whoever already leads, and to qualifying pace. A reset is a development race: issues rise, they land on whoever gets the new engine wrong, and the team that gets it right starts the next constructors dynasty. This shakeup also means that there are at least two seasons of uncertanty, where the year before the rules change manufacturers have to decide when they'll shift all of their development to the new car.</p>
+  </section>
+
+  <section class="context">
+    <h2 class="sign">Reflection</h2>
+    <p class="body">Seeing one kind of chart built three ways showed me the trade-offs: SVG is the most direct for a small chart with text, Canvas means rebuilding hover and focus by hand, and D3 earns its place in reshaping data and animating it. Next, I'd add pit-stop and lap data to see why the grid order holds.</p>
+  </section>
+
+  <section class="terminus">
+    <h2 class="sign">Next stop: Power BI Project</h2>
+    <ul class="exits"><li><a href="contoso-sales.html">Next project</a></li><li><a class="back" href="../index.html#work">All projects</a></li><li><a href="../index.html#contact">Get in touch</a></li></ul>
+  </section>
+
+  <footer class="sources">
+    <h2 class="meta">Data source</h2>
+    <p class="cite">F1DB. (2026, November 29). <cite>F1DB: Open source Formula 1 database</cite> (Version 2026.22.0) [Data set]. GitHub. <a href="https://github.com/f1db/f1db/releases/tag/v2026.22.0" target="_blank" rel="noopener">https://github.com/f1db/f1db/releases/tag/v2026.22.0</a></p>
+    <p class="meta">Race results table (f1db-races-race-results.csv), accessed December 1, 2026. Used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: kept 9 of its 34 columns; every row and value is unchanged. The charts leave out entries that never started. <a href="../data/f1-race-results.csv">Download the trimmed CSV</a>.</p>
+  </footer>
+</div>
+</body>
+
+</html>

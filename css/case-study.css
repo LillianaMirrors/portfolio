@@ -25,6 +25,27 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
 img { max-width: 100%; }
 .page { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 80px; }
+/* add "aligned" to .page to give every section the route's left edge, so text keeps one column down the page
+   and the line sits alone in the gutter */
+.page.aligned > :not(.route) { padding-left: var(--rail); }
+/* add "open" to .page to drop the ruled boxes around facts, prep panels, lists and points: the cells keep their
+   spacing but lose the frame and the hairlines between them, so their text sits on the same left edge */
+.page.open :is(.facts, .prep, .list, .points) { background: none; border: 0; }
+.page.open :is(.facts div, .prep div, .list li, .points li) { padding: 0; }
+.page.open .facts { gap: 14px 32px; }
+.page.open .prep { gap: 20px 36px; }
+.page.open .list { gap: 10px; }
+.page.open .points { gap: 20px 36px; }
+/* add "ruled" to .page to close the header, every context section and every stop with a hairline. The line
+   starts at the text edge, so on an "aligned" page it skips the gutter and never crosses the route line */
+.page.ruled > :is(.head, .context), .page.ruled .stop {
+  --inset: 0px;
+  background: linear-gradient(var(--rule), var(--rule)) right bottom / calc(100% - var(--inset)) 1px no-repeat;
+  margin-bottom: 32px;
+}
+.page.aligned.ruled > :is(.head, .context) { --inset: var(--rail); }
+.page.ruled .context { padding-bottom: 40px; }
+.page.ruled .stop { padding-bottom: 48px; }
 a { color: var(--ink); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
@@ -60,11 +81,17 @@ nav a:hover { color: var(--ink); }
 /* ---------- route ---------- */
 .route { position: relative; padding-left: var(--rail); }
 /* the line is 10px wide at 16–26px; stations are 24px circles centred on it */
-.route::before { content: ""; position: absolute; top: 0; bottom: 0; left: 16px; width: 10px; background: var(--line); border-radius: 0 0 5px 5px; }
+.route::before { content: ""; position: absolute; top: 0; bottom: 0; left: 16px; width: 10px; background: var(--line); border-radius: 5px; }
 .stop { position: relative; padding-block: 8px 64px; display: grid; gap: 18px; scroll-margin-top: 24px; }
 .stop::before { content: ""; position: absolute; left: calc(-1 * var(--rail) + 9px); top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--ink); z-index: 1; }
 .stop::after { content: ""; position: absolute; left: calc(-1 * var(--rail) + 35px); top: 23px; width: calc(var(--rail) - 47px); height: 2px; background: var(--dim); }
+/* add "ends" to .route to stop the line at the last station instead of running on past it: the last stop
+   paints the page background over the track below its station (the station and connector stay on top) */
+.route.ends > .stop:last-child > :first-child::before { content: ""; position: absolute; left: calc(-1 * var(--rail)); width: var(--rail); top: 24px; bottom: 0; background: var(--bg); }
 .stop .meta.n { font-size: 15px; }
+/* a stop with no label above its heading: centre the station (and its connector) on the heading's first line */
+.stop:has(> h2:first-child)::before { top: calc(clamp(22px, 3vw, 34px) * .49 - 8px); }
+.stop:has(> h2:first-child)::after { top: calc(clamp(22px, 3vw, 34px) * .49 + 3px); }
 .stop h2 { font-size: clamp(22px, 3vw, 34px); max-width: 26ch; }
 .shot { margin: 0; display: grid; gap: 8px; }
 .shot a { display: block; border: 6px solid var(--ink); border-radius: 4px; background: #fafafa; line-height: 0; }
@@ -128,11 +155,21 @@ nav a:hover { color: var(--ink); }
 .terminus { display: grid; gap: 14px; padding-left: var(--rail); position: relative; padding-top: 4px; }
 .terminus::before { content: ""; position: absolute; left: 8px; top: -6px; width: 28px; height: 28px; border-radius: 4px; background: var(--ink); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--ink); }
 .terminus h2 { font-size: clamp(24px, 3.4vw, 38px); }
+.terminus:has(> h2:first-child)::before { top: calc(clamp(24px, 3.4vw, 38px) * .49 - 14px); }
 .exits { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
 .exits a { display: inline-flex; gap: 9px; align-items: center; text-decoration: none; font-weight: 700; font-size: 16px; }
 .exits a::before { content: "→"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 3px; background: var(--ink); color: var(--bg); font-size: 14px; }
 .exits a.back::before { content: "←"; }
 .exits a:hover { text-decoration: underline; }
+
+/* sources: citations under the terminus, ruled off like the nav at the top. The reference hangs its
+   second line, APA style */
+.sources { display: grid; gap: 8px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.sources h2 { margin: 0; font-weight: 400; }
+.sources p { margin: 0; max-width: 84ch; line-height: 1.55; }
+.sources .cite { font-size: 15.5px; color: var(--text); padding-left: 2em; text-indent: -2em; }
+.sources a { color: var(--text); overflow-wrap: anywhere; }
+.sources a:hover { color: var(--ink); }
 
 @media (max-width: 760px) {
   :root { --rail: 48px; }

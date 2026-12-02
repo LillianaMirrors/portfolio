@@ -1,0 +1,89 @@
+/* F1 case study charts. Loaded after case-study.css and uses its tokens. Mark colours live in js/f1/data.js. */
+.viz { margin: 0; display: grid; gap: 14px; padding: 8px 0 10px; min-width: 0; }
+.viz h3 { font-size: 19px; line-height: 1.2; }
+.viz-bar { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
+
+/* legend: the mark beside the text carries the colour; the text stays in text colours */
+.key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--text); }
+.key li { display: inline-flex; align-items: center; gap: 8px; }
+.key i { flex: none; background: var(--c); }
+.key i.line { width: 18px; height: 2px; border-radius: 1px; }
+.key i.box { width: 12px; height: 12px; border-radius: 2px; }
+.key button { font: inherit; color: inherit; display: inline-flex; align-items: center; gap: 8px; background: none; border: 1px solid #3a3f4a; border-radius: 3px; padding: 4px 9px; cursor: pointer; }
+.key button:hover { border-color: var(--dim); color: var(--ink); }
+.key button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.key.filter { gap: 6px; }
+
+.toggle { display: inline-flex; border: 1px solid #3a3f4a; border-radius: 4px; padding: 2px; }
+.toggle button { font: inherit; font-size: 14px; color: var(--dim); background: none; border: 0; padding: 5px 12px; border-radius: 3px; cursor: pointer; }
+.toggle button:hover { color: var(--ink); }
+.toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 600; }
+
+.plot { position: relative; min-height: 300px; font-family: var(--sign); }
+.plot svg, .plot canvas { display: block; width: 100%; max-width: 100%; touch-action: pan-y; }
+.plot svg:focus-visible, .plot canvas:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.plot .status { padding-top: 120px; text-align: center; max-width: none; }
+.plot text { font-size: 13px; fill: var(--dim); font-variant-numeric: tabular-nums; }
+.plot text.title { fill: var(--text); }
+.plot text.callout { fill: var(--ink); font-weight: 600; }
+.plot .grid { stroke: var(--rule); stroke-width: 1; shape-rendering: crispEdges; }
+.plot .base { stroke: #4a505c; stroke-width: 1; shape-rendering: crispEdges; }
+.plot .series { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.plot .dot { stroke: var(--bg); stroke-width: 2; }
+.plot .cross { stroke: var(--dim); stroke-width: 1; shape-rendering: crispEdges; }
+.plot .wash { fill: rgb(242 243 245 / .08); }
+.plot .reset { fill: var(--ink); }
+
+.viz figcaption { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+.readout { min-height: 1.5em; color: var(--text); margin: 0; }
+.diamond::before { content: "◆"; margin-right: 6px; color: var(--ink); font-size: 11px; }
+
+/* regulation changes under the reliability chart; each year has a diamond on the chart */
+.rules { display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.rules h4 { margin: 0; font-weight: 400; }
+.rules ol { list-style: none; margin: 0; padding: 0; columns: 3 220px; column-gap: 20px; font-size: 14.5px; line-height: 1.4; }
+.rules li { break-inside: avoid; display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 10px; padding: 3px 6px; border-radius: 3px; color: var(--text); cursor: default; }
+.rules li:hover { background: rgb(242 243 245 / .08); }
+.rules b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.takeaway .paras { display: grid; gap: 14px; }
+
+/* table view: the accessible twin of every chart */
+details.data summary { cursor: pointer; width: fit-content; }
+details.data summary:hover { color: var(--ink); }
+.table-wrap { overflow: auto; max-height: 340px; margin-top: 10px; }
+.table-wrap table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.table-wrap th, .table-wrap td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; font-weight: 400; }
+.table-wrap th[scope="row"], .table-wrap th:first-child { text-align: left; color: var(--ink); }
+.table-wrap thead th { position: sticky; top: 0; background: var(--panel); color: var(--ink); font-weight: 600; }
+
+/* tooltip */
+.tip { position: fixed; z-index: 50; pointer-events: none; display: grid; gap: 5px; min-width: 170px; max-width: 280px; padding: 10px 12px; background: #0f1115; border: 1px solid #3a3f4a; border-radius: 4px; box-shadow: 0 6px 24px rgb(0 0 0 / .45); font-family: var(--sign); font-size: 13.5px; }
+.tip-h { color: var(--dim); font-size: 13px; margin-bottom: 2px; }
+.tip-row { display: grid; grid-template-columns: 14px auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.tip-row i { width: 14px; height: 2px; border-radius: 1px; background: var(--c); }
+.tip-row b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tip-row span { color: var(--text); }
+
+/* three business questions */
+.questions { counter-reset: q; }
+.questions li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; }
+.questions li::before { counter-increment: q; content: "Q" counter(q); grid-row: span 2; font-family: var(--head); font-weight: 700; background: var(--line); color: var(--bg); border-radius: 3px; padding: 2px 7px; height: fit-content; font-size: 14px; }
+.questions b { color: var(--ink); }
+
+
+/* AI workflow section */
+.ai h3.sub { font-size: 20px; margin-top: 10px; }
+
+/* headline stats under the intro: the three results a skimming reader should leave with */
+.headline { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 18px 36px; }
+.headline li { flex: 1 1 200px; display: grid; gap: 8px; align-content: start; }
+.headline b { font-family: var(--head); font-weight: 700; font-size: clamp(32px, 4vw, 44px); line-height: 1; color: var(--ink); }
+.headline span { font-size: 15.5px; line-height: 1.45; color: var(--text); }
+
+/* Q2 drill-down: one season's mechanical failures by engine maker */
+.drill { display: grid; gap: 6px; border-top: 1px solid var(--rule); padding-top: 14px; }
+.drill h4 { font-size: 17px; }
+.drill > .meta { margin: 0 0 6px; }
+.plot.detail { min-height: 0; }
+.rules li { cursor: pointer; }
+.rules li:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
